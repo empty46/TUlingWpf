@@ -1,0 +1,57 @@
+﻿<UserControl
+    x:Class="TUlingWpf.Views.LoginView"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:hc="https://handyorg.github.io/handycontrol"
+    xmlns:local="clr-namespace:TUlingWpf.Views"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:viewModels="clr-namespace:TUlingWpf.ViewModels"
+    xmlns:viewmodel="[viewmodel ]clr-namespace:TUlingWpf.ViewModels"
+    d:DesignHeight="450"
+
+    d:DesignWidth="800"
+    mc:Ignorable="d">
+    <UserControl.DataContext>
+        <viewModels:MainWindowViewModel />
+    </UserControl.DataContext>
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition />
+            <RowDefinition />
+        </Grid.RowDefinitions>
+        <Grid.Background>
+            <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                <GradientStop Offset="0.0" Color="Aqua" />
+                <GradientStop Offset="0.4" Color="LightCoral" />
+                <GradientStop Offset="1" Color="AntiqueWhite" />
+            </LinearGradientBrush>
+        </Grid.Background>
+        <StackPanel HorizontalAlignment="Center" Orientation="Horizontal">
+            <Label
+                Width="100"
+                Height="100"
+                Background="Transparent"
+                BorderBrush="Transparent">
+                <Path
+                    Width="64"
+                    Height="64"
+                    Data="{StaticResource EyeOpenGeometry}"
+                    HorizontalAlignment="Left" VerticalAlignment="Center"
+                    Fill="Black"
+                    Stretch="Uniform" />
+            </Label>
+            <Button
+                Margin="20"
+                Background="Transparent">
+                <Path Fill="Black" Style="{StaticResource FullScreenReturnPathStyle}"></Path>
+            </Button>
+            <TextBlock Text="喷涂工艺SCADA系统登录" HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="40"></TextBlock>
+        </StackPanel>
+        <StackPanel Grid.Row="1">
+            <hc:TextBox Width="300" Margin="20" Background="Transparent" hc:InfoElement.Placeholder="用户名：">
+            </hc:TextBox>
+            <TextBox Text="213123"></TextBox>
+        </StackPanel>
+    </Grid>
+</UserControl>
